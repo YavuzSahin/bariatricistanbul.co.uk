@@ -4,15 +4,18 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/packages.php';
 
+$packages = package_list();
+
+$fromPrices = array_filter(array_map('package_from_price', $packages));
+$cheapestAll = $fromPrices ? min($fromPrices) : 2000;
+
 $page_title       = 'All-Inclusive Packages & Prices | ' . SITE_NAME;
-$page_description = 'Transparent, all-inclusive bariatric surgery packages from £2,000. Hospital stay, surgery, transfers, translator and aftercare — all included. Live UK pricing.';
+$page_description = 'Transparent, all-inclusive bariatric surgery packages from ' . package_format((int)$cheapestAll) . '. Hospital stay, surgery, transfers, translator and aftercare — all included. Live UK pricing.';
 $page_canonical   = SITE_URL . '/packages';
 $page_breadcrumbs = [
     ["name" => "Home", "url" => "/"],
     ["name" => 'Packages'],
 ];
-
-$packages = package_list();
 
 // Order: Safe Start (cheapest), Safe Progress (mid), Safe Complete (premium)
 $desiredOrder = ['Safe Start', 'Safe Progress', 'Safe Complete'];
@@ -33,7 +36,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="container">
                 <div class="page-hero__content" data-aos="fade-up">
                     <span class="section-label">Packages &amp; Prices</span>
-                    <h1 class="heading-xl">All-Inclusive Bariatric Surgery <em>from £2,000</em></h1>
+                    <h1 class="heading-xl">All-Inclusive Bariatric Surgery <em>from <?= e(package_format((int)$cheapestAll)) ?></em></h1>
                     <p class="lead">
                         Three transparent packages, no hidden extras. Each price covers your surgery, hospital stay, pre-op tests, transfers, translator and aftercare — and is updated live from our CRM in GBP.
                     </p>
@@ -190,6 +193,21 @@ require_once __DIR__ . '/../includes/header.php';
                         <h3 class="heading-md">What if my BMI is high?</h3>
                         <p>Pricing does not change based on BMI. Surgery selection (sleeve vs bypass vs metabolic) might — your free consultation includes BMI assessment with our surgeon team.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ENQUIRY FORM (REV-01) ===================== -->
+        <section class="section contact-section" aria-labelledby="contact-form-heading">
+            <div class="container">
+                <div class="contact-form-wrap" data-aos="fade-up">
+                    <?php
+                    $lead_form_back      = '/packages';
+                    $lead_form_preselect = '';
+                    $lead_form_heading   = 'Get your all-inclusive quote';
+                    $lead_form_intro     = 'Send your details and a UK patient coordinator will match the right package to your goals and reply with a personalised quote — no pressure, no sales calls.';
+                    require __DIR__ . '/../includes/lead-form.php';
+                    ?>
                 </div>
             </div>
         </section>

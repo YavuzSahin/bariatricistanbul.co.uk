@@ -4,8 +4,10 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/packages.php';
 
-$page_title       = 'Gastric Sleeve in Istanbul from £' . number_format((int)(package_cheapest_for_surgery(3) ?: 2000)) . ' | ' . SITE_NAME;
-$page_description = 'Expert gastric sleeve (sleeve gastrectomy) surgery in Istanbul. UK-registered company, 30+ years experience, 5-star hospital. All-inclusive packages from £' . number_format((int)(package_cheapest_for_surgery(3) ?: 2000)) . '.';
+$sleeveFrom   = package_cheapest_for_surgery(3);
+
+$page_title       = 'Gastric Sleeve in Istanbul from ' . package_format((int)($sleeveFrom ?: 2000)) . ' | ' . SITE_NAME;
+$page_description = 'Expert gastric sleeve (sleeve gastrectomy) surgery in Istanbul. UK-registered company, 30+ years experience, 5-star hospital. All-inclusive packages from ' . package_format((int)($sleeveFrom ?: 2000)) . '.';
 $page_canonical   = SITE_URL . '/gastric-sleeve';
 $page_breadcrumbs = [
     ["name" => "Home", "url" => "/"],
@@ -14,7 +16,6 @@ $page_breadcrumbs = [
 ];
 
 // Live pricing for this specific surgery
-$sleeveFrom   = package_cheapest_for_surgery(3);
 $packages     = package_list();
 
 require_once __DIR__ . '/../includes/header.php';
@@ -51,7 +52,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
 
                         <div class="hero__cta">
-                            <a href="/#consultation" class="btn btn--primary btn--lg">Get Free Consultation</a>
+                            <a href="#contact-form" class="btn btn--primary btn--lg">Get Free Consultation</a>
                             <a href="<?= WHATSAPP_URL ?>?text=Hello%2C%20I%27m%20interested%20in%20gastric%20sleeve%20surgery."
                                class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
                                 WhatsApp Us
@@ -393,6 +394,21 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </section>
 
+        <!-- ===================== ENQUIRY FORM (REV-01) ===================== -->
+        <section class="section contact-section" aria-labelledby="contact-form-heading">
+            <div class="container">
+                <div class="contact-form-wrap" data-aos="fade-up">
+                    <?php
+                    $lead_form_back      = '/gastric-sleeve';
+                    $lead_form_preselect = 'gastric-sleeve';
+                    $lead_form_heading   = 'Book your free gastric sleeve consultation';
+                    $lead_form_intro     = 'Send your details and a UK patient coordinator will reply with honest advice and an all-inclusive quote — no pressure, no sales calls.';
+                    require __DIR__ . '/../includes/lead-form.php';
+                    ?>
+                </div>
+            </div>
+        </section>
+
         <!-- ===================== CTA BAND ===================== -->
         <section class="section section--red-pale cta-band" aria-labelledby="cta-heading">
             <div class="container cta-band__inner" data-aos="zoom-in">
@@ -402,7 +418,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p>10-minute call with our UK patient coordinator. We'll assess your BMI, answer your questions, and send a personalised quote — no pressure.</p>
                 </div>
                 <div class="cta-band__actions">
-                    <a href="/#consultation" class="btn btn--primary btn--lg">Book Free Consultation</a>
+                    <a href="#contact-form" class="btn btn--primary btn--lg">Book Free Consultation</a>
                     <a href="<?= WHATSAPP_URL ?>" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">WhatsApp Us</a>
                 </div>
             </div>

@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $page_title       = 'Before & After Gallery | UK Patient Results — ' . SITE_NAME;
-$page_description = 'Real before-and-after photos from UK patients of Bariatric Istanbul. Gastric sleeve, bypass and metabolic surgery transformations — verified, named where possible, with patient consent.';
+$page_description = 'See the weight loss transformations from Bariatric Istanbul patients. Real results shared with consent. Book a free consultation for a personalized assessment and more patient stories.';
 $page_canonical   = SITE_URL . '/before-after';
 $page_breadcrumbs = [
     ["name" => "Home", "url" => "/"],
@@ -34,7 +34,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <span class="section-label">Real Patients · Real Results</span>
                     <h1 class="heading-xl">Before &amp; After <em>Gallery</em></h1>
                     <p class="lead">
-                        Every photo below is a real Bariatric Istanbul patient — shared with explicit consent. Outcomes vary; the typical patient loses 30–35% of total body weight in the 12–18 months following surgery.
+                        Real patient transformations are at the heart of what we do. While we are currently updating our online gallery with new consented photos from our UK patients, you can see hundreds of verified results on our social media or during your private consultation.
                     </p>
                     <div class="ba-section__stars" aria-label="5 out of 5 stars" style="margin-top:var(--sp-3);">★★★★★</div>
                 </div>
@@ -74,7 +74,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="medical-disclaimer" data-aos="fade-up">
-                    <p><strong>Note.</strong> Individual results vary depending on starting BMI, age, comorbidities, surgical procedure, and post-operative adherence to dietary and lifestyle changes. Photos are shared with explicit written patient consent; some patients are identifiable by request. This content is for informational purposes only and does not constitute medical advice.</p>
+                    <p><strong>Note.</strong> Individual results vary depending on starting BMI, age, comorbidities, surgical procedure, and post-operative adherence to dietary and lifestyle changes. Real patient photos are shared with explicit written consent; some patients are identifiable by request. This gallery is for illustrative purposes while we transition to our new verified UK patient showcase. This content does not constitute medical advice.</p>
                 </div>
             </div>
         </section>

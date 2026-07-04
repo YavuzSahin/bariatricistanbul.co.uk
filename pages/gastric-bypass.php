@@ -6,8 +6,8 @@ require_once __DIR__ . '/../includes/packages.php';
 
 $bypassFrom = package_cheapest_for_surgery(32);
 
-$page_title       = 'Gastric Bypass in Istanbul from £' . number_format((int)($bypassFrom ?: 2600)) . ' | ' . SITE_NAME;
-$page_description = 'Roux-en-Y gastric bypass in Istanbul — powerful, long-term weight loss for higher BMI or type 2 diabetes. UK-registered, all-inclusive packages from £' . number_format((int)($bypassFrom ?: 2600)) . '.';
+$page_title       = 'Gastric Bypass in Istanbul from ' . package_format((int)($bypassFrom ?: 2600)) . ' | ' . SITE_NAME;
+$page_description = 'Roux-en-Y gastric bypass in Istanbul — powerful, long-term weight loss for higher BMI or type 2 diabetes. UK-registered, all-inclusive packages from ' . package_format((int)($bypassFrom ?: 2600)) . '.';
 $page_canonical   = SITE_URL . '/gastric-bypass';
 $page_breadcrumbs = [
     ["name" => "Home", "url" => "/"],
@@ -51,7 +51,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
 
                         <div class="hero__cta">
-                            <a href="/#consultation" class="btn btn--primary btn--lg">Get Free Consultation</a>
+                            <a href="#contact-form" class="btn btn--primary btn--lg">Get Free Consultation</a>
                             <a href="<?= WHATSAPP_URL ?>?text=Hello%2C%20I%27m%20interested%20in%20gastric%20bypass%20surgery."
                                class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
                                 WhatsApp Us
@@ -392,6 +392,21 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </section>
 
+        <!-- ===================== ENQUIRY FORM (REV-01) ===================== -->
+        <section class="section contact-section" aria-labelledby="contact-form-heading">
+            <div class="container">
+                <div class="contact-form-wrap" data-aos="fade-up">
+                    <?php
+                    $lead_form_back      = '/gastric-bypass';
+                    $lead_form_preselect = 'gastric-bypass';
+                    $lead_form_heading   = 'Book your free gastric bypass consultation';
+                    $lead_form_intro     = 'Send your details and a UK patient coordinator will reply with honest advice and an all-inclusive quote — no pressure, no sales calls.';
+                    require __DIR__ . '/../includes/lead-form.php';
+                    ?>
+                </div>
+            </div>
+        </section>
+
         <!-- ===================== CTA BAND ===================== -->
         <section class="section section--red-pale cta-band" aria-labelledby="cta-heading">
             <div class="container cta-band__inner" data-aos="zoom-in">
@@ -401,7 +416,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p>Honest, surgeon-led advice on whether bypass is right for you. No obligation, no sales calls.</p>
                 </div>
                 <div class="cta-band__actions">
-                    <a href="/#consultation" class="btn btn--primary btn--lg">Book Free Consultation</a>
+                    <a href="#contact-form" class="btn btn--primary btn--lg">Book Free Consultation</a>
                     <a href="<?= WHATSAPP_URL ?>" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">WhatsApp Us</a>
                 </div>
             </div>

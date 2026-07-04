@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/packages.php';
 $priceFrom = package_cheapest_for_surgery(32);
 
 $page_title       = 'Metabolic Surgery for Type 2 Diabetes | Istanbul — ' . SITE_NAME;
-$page_description = 'Metabolic surgery in Istanbul — Roux-en-Y bypass or sleeve, performed to put type 2 diabetes into remission. UK-registered company. All-inclusive packages from £' . number_format((int)($priceFrom ?: 2600)) . '.';
+$page_description = 'Metabolic surgery in Istanbul — Roux-en-Y bypass or sleeve, performed to put type 2 diabetes into remission. UK-registered company. All-inclusive packages from ' . package_format((int)($priceFrom ?: 2600)) . '.';
 $page_canonical   = SITE_URL . '/metabolic-surgery';
 $page_breadcrumbs = [
     ["name" => "Home", "url" => "/"],
@@ -50,7 +50,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
 
                         <div class="hero__cta">
-                            <a href="/#consultation" class="btn btn--primary btn--lg">Get Free Consultation</a>
+                            <a href="#contact-form" class="btn btn--primary btn--lg">Get Free Consultation</a>
                             <a href="<?= WHATSAPP_URL ?>?text=Hello%2C%20I%27m%20interested%20in%20metabolic%20surgery%20for%20diabetes."
                                class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
                                 WhatsApp Us
@@ -236,6 +236,21 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </section>
 
+        <!-- ===================== ENQUIRY FORM (REV-01) ===================== -->
+        <section class="section contact-section" aria-labelledby="contact-form-heading">
+            <div class="container">
+                <div class="contact-form-wrap" data-aos="fade-up">
+                    <?php
+                    $lead_form_back      = '/metabolic-surgery';
+                    $lead_form_preselect = 'metabolic-surgery';
+                    $lead_form_heading   = 'Book your free metabolic consultation';
+                    $lead_form_intro     = 'Send your details and a UK patient coordinator will review your diabetes history and reply with honest advice — no pressure, no sales calls.';
+                    require __DIR__ . '/../includes/lead-form.php';
+                    ?>
+                </div>
+            </div>
+        </section>
+
         <!-- ===================== CTA BAND ===================== -->
         <section class="section section--red-pale cta-band" aria-labelledby="cta-heading">
             <div class="container cta-band__inner" data-aos="zoom-in">
@@ -245,7 +260,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p>10-minute call. We'll review your HbA1c history, current medication, and whether metabolic surgery is the right step.</p>
                 </div>
                 <div class="cta-band__actions">
-                    <a href="/#consultation" class="btn btn--primary btn--lg">Book Free Consultation</a>
+                    <a href="#contact-form" class="btn btn--primary btn--lg">Book Free Consultation</a>
                     <a href="<?= WHATSAPP_URL ?>" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">WhatsApp Us</a>
                 </div>
             </div>

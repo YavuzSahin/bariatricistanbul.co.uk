@@ -2,9 +2,10 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/packages.php';
 
 $page_title       = 'Stomach Balloon — Non-Surgical Weight Loss in Istanbul | ' . SITE_NAME;
-$page_description = 'Endoscopic gastric balloon — non-surgical, same-day weight loss procedure for BMI 27–35. UK-registered, all-inclusive packages with full UK aftercare.';
+$page_description = 'Endoscopic gastric balloon — non-surgical, same-day weight loss procedure for BMI 27–35. UK-registered, all-inclusive packages from ' . package_format(2000) . ' with full UK aftercare.';
 $page_canonical   = SITE_URL . '/stomach-balloon';
 $page_breadcrumbs = [
     ["name" => "Home", "url" => "/"],
@@ -38,13 +39,13 @@ require_once __DIR__ . '/../includes/header.php';
                         </p>
 
                         <div class="treatment-hero__price">
-                            <span class="treatment-hero__price-from">Personalised quote</span>
-                            <strong>Ask us</strong>
+                            <span class="treatment-hero__price-from">All-inclusive package from</span>
+                            <strong><?= e(package_format(2000)) ?></strong>
                             <span class="treatment-hero__price-meta">balloon · endoscopy · dietitian · aftercare</span>
                         </div>
 
                         <div class="hero__cta">
-                            <a href="/#consultation" class="btn btn--primary btn--lg">Get Free Consultation</a>
+                            <a href="#contact-form" class="btn btn--primary btn--lg">Get Free Consultation</a>
                             <a href="<?= WHATSAPP_URL ?>?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20the%20stomach%20balloon."
                                class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
                                 WhatsApp Us
@@ -187,6 +188,21 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </section>
 
+        <!-- ===================== ENQUIRY FORM (REV-01) ===================== -->
+        <section class="section contact-section" aria-labelledby="contact-form-heading">
+            <div class="container">
+                <div class="contact-form-wrap" data-aos="fade-up">
+                    <?php
+                    $lead_form_back      = '/stomach-balloon';
+                    $lead_form_preselect = 'stomach-balloon';
+                    $lead_form_heading   = 'Book your free stomach balloon consultation';
+                    $lead_form_intro     = 'Send your details and a UK patient coordinator will reply with honest advice and a personalised quote — no pressure, no sales calls.';
+                    require __DIR__ . '/../includes/lead-form.php';
+                    ?>
+                </div>
+            </div>
+        </section>
+
         <!-- ===================== CTA BAND ===================== -->
         <section class="section section--red-pale cta-band" aria-labelledby="cta-heading">
             <div class="container cta-band__inner" data-aos="zoom-in">
@@ -196,7 +212,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <p>10-minute call, no obligation. We'll review your BMI, goals and history — and recommend balloon, surgery, or neither honestly.</p>
                 </div>
                 <div class="cta-band__actions">
-                    <a href="/#consultation" class="btn btn--primary btn--lg">Book Free Consultation</a>
+                    <a href="#contact-form" class="btn btn--primary btn--lg">Book Free Consultation</a>
                     <a href="<?= WHATSAPP_URL ?>" class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">WhatsApp Us</a>
                 </div>
             </div>

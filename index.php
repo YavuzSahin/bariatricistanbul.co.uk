@@ -12,14 +12,13 @@ $priceFromAll = array_filter([$priceSleeve, $priceMini, $priceBypass]);
 $priceFromAll = $priceFromAll ? min($priceFromAll) : null;
 
 $page_title       = 'Bariatric Istanbul UK | Gastric Sleeve & Bypass Surgery in Istanbul';
-$page_description = 'Expert bariatric surgery in Istanbul from £2,499. Gastric sleeve, gastric bypass & metabolic surgery. UK-registered company, 30+ years experience, all-inclusive packages.';
+$page_description = 'Expert bariatric surgery in Istanbul from ' . ($priceFromAll ? package_format($priceFromAll) : '£2,000') . '. Gastric sleeve, gastric bypass & metabolic surgery. UK-registered company, 30+ years experience, all-inclusive packages.';
 $page_canonical   = SITE_URL . '/';
 
-// Inline consultation form — read flash if user just submitted
-$flash       = $_SESSION['contact_flash'] ?? null;
-unset($_SESSION['contact_flash']);
-$form_status = $flash['status']  ?? null;
-$form_msg    = $flash['message'] ?? '';
+// The inline consultation form's PRG flash (success/error banner + field
+// repopulation) is consumed by includes/lead-form.php when it renders below.
+// Do NOT read/unset $_SESSION['contact_flash'] here, or the partial finds it
+// already gone and the homepage loses its post-submit feedback.
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -36,7 +35,7 @@ require_once __DIR__ . '/includes/header.php';
                         <em>in Istanbul</em>
                     </h1>
                     <p class="hero__lead">
-                        Expert gastric sleeve, bypass and metabolic surgery — carried out by surgeons with 30+ years of experience, in a 5-star Istanbul hospital. All-inclusive packages from <strong>£2,000</strong>.
+                        Expert gastric sleeve, bypass and metabolic surgery — carried out by surgeons with 30+ years of experience, in a 5-star Istanbul hospital. All-inclusive packages from <strong><?= e($priceFromAll ? package_format($priceFromAll) : '£2,000') ?></strong>.
                     </p>
                     <div class="hero__cta">
                         <a href="#consultation" class="btn btn--primary btn--lg">Get Free Consultation</a>
@@ -91,84 +90,13 @@ require_once __DIR__ . '/includes/header.php';
                     </aside>
 
                     <div class="consultation__form-wrap" data-aos="fade-left" data-aos-delay="150">
-
-                        <?php if ($form_status === 'success'): ?>
-                            <div class="form-status form-status--success" role="status" aria-live="polite">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 16 10"/></svg>
-                                <div>
-                                    <strong>Message sent</strong>
-                                    <p><?= e($form_msg) ?></p>
-                                </div>
-                            </div>
-                        <?php elseif ($form_status === 'error'): ?>
-                            <div class="form-status form-status--error" role="alert" aria-live="assertive">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                <div>
-                                    <strong>Something went wrong</strong>
-                                    <p><?= e($form_msg ?: 'Please review the form and try again.') ?></p>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <form class="consultation__form contact-form" action="/submit-form" method="POST" novalidate>
-                            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-                            <input type="hidden" name="_back" value="/">
-
-                            <div class="form__honeypot" aria-hidden="true">
-                                <label for="hp-website">Leave empty</label>
-                                <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off">
-                            </div>
-
-                            <div class="form__row form__row--2">
-                                <div class="form__group">
-                                    <label class="form__label" for="h-name">Full name <span aria-hidden="true">*</span></label>
-                                    <input type="text" id="h-name" name="name" class="form__input" autocomplete="name" required minlength="2" maxlength="80">
-                                </div>
-                                <div class="form__group">
-                                    <label class="form__label" for="h-email">Email <span aria-hidden="true">*</span></label>
-                                    <input type="email" id="h-email" name="email" class="form__input" autocomplete="email" required>
-                                </div>
-                            </div>
-
-                            <div class="form__row form__row--2">
-                                <div class="form__group">
-                                    <label class="form__label" for="h-phone">Phone <span aria-hidden="true">*</span></label>
-                                    <input type="tel" id="h-phone" name="phone" class="form__input form__tel" autocomplete="tel" required>
-                                    <input type="hidden" name="full_phone" value="">
-                                </div>
-                                <div class="form__group">
-                                    <label class="form__label" for="h-service">Treatment <span aria-hidden="true">*</span></label>
-                                    <select id="h-service" name="service" class="form__input form__select" required>
-                                        <option value="">Please choose…</option>
-                                        <option value="gastric-sleeve">Gastric Sleeve</option>
-                                        <option value="gastric-bypass">Gastric Bypass</option>
-                                        <option value="metabolic-surgery">Metabolic Surgery</option>
-                                        <option value="stomach-balloon">Stomach Balloon</option>
-                                        <option value="not-sure">Not sure yet</option>
-                                        <option value="other">Other / General enquiry</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="form__group">
-                                <label class="form__label" for="h-gender">Gender <span class="form__label-optional">(optional)</span></label>
-                                <select id="h-gender" name="gender" class="form__input form__select">
-                                    <option value="0">Prefer not to say</option>
-                                    <option value="1">Male</option>
-                                    <option value="2">Female</option>
-                                </select>
-                            </div>
-
-                            <div class="form__group form__group--checkbox">
-                                <input type="checkbox" id="h-consent" name="consent" value="1" required>
-                                <label for="h-consent">
-                                    I agree to be contacted about my enquiry and have read the <a href="/privacy-policy">privacy policy</a>.
-                                </label>
-                            </div>
-
-                            <button type="submit" class="btn btn--primary btn--lg btn--block">Send My Enquiry</button>
-                            <p class="contact-form__footnote">We respect your privacy. Your details are used only to respond — never shared.</p>
-                        </form>
+                        <?php
+                        $lead_form_back      = '/';
+                        $lead_form_preselect = '';
+                        $lead_form_heading   = ''; // Using section's own heading
+                        $lead_form_intro     = ''; // Using section's own intro
+                        require __DIR__ . '/includes/lead-form.php';
+                        ?>
                     </div>
 
                 </div>

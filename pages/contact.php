@@ -11,22 +11,6 @@ $page_breadcrumbs = [
     ["name" => 'Contact'],
 ];
 
-// Flash mesajı (form-handler tarafından set edildi)
-$flash = $_SESSION['contact_flash'] ?? null;
-unset($_SESSION['contact_flash']);
-
-$old    = $flash['old']    ?? [];
-$errors = $flash['errors'] ?? [];
-
-$form_status  = $flash['status']  ?? null;     // 'success' | 'error' | null
-$form_message = $flash['message'] ?? '';
-
-/** Eski değer veya boş string */
-$old_val = static fn(string $k): string => (string)($old[$k] ?? '');
-
-/** Alanın hata mesajını döndür veya boş */
-$err_msg = static fn(string $k): string => (string)($errors[$k] ?? '');
-
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
@@ -113,191 +97,16 @@ require_once __DIR__ . '/../includes/header.php';
 
                     <!-- ============ FORM COLUMN ============ -->
                     <div class="contact-form-wrap" data-aos="fade-left" data-aos-delay="100">
-
-                        <?php if ($form_status === 'success'): ?>
-                            <div class="form-status form-status--success" role="status" aria-live="polite">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 16 10"/></svg>
-                                <div>
-                                    <strong>Message sent</strong>
-                                    <p><?= e($form_message) ?></p>
-                                </div>
-                            </div>
-                        <?php elseif ($form_status === 'error'): ?>
-                            <div class="form-status form-status--error" role="alert" aria-live="assertive">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                <div>
-                                    <strong>Something went wrong</strong>
-                                    <p><?= e($form_message ?: 'Please review the form below and try again.') ?></p>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <form class="contact-form"
-                              id="contact-form"
-                              action="/submit-form"
-                              method="POST"
-                              novalidate
-                              aria-labelledby="contact-form-heading">
-
-                            <h2 class="heading-md" id="contact-form-heading">Request your free consultation</h2>
-                            <p class="contact-form__intro">
-                                Fill in the form and a UK patient coordinator will get back to you with personalised advice and pricing.
-                            </p>
-
-                            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-                            <input type="hidden" name="_back" value="/contact">
-
-                            <!-- Honeypot — botlar burayı doldurur -->
-                            <div class="form__honeypot" aria-hidden="true">
-                                <label for="website">Leave this field empty</label>
-                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                            </div>
-
-                            <div class="form__row form__row--2">
-
-                                <div class="form__group">
-                                    <label class="form__label" for="cf-name">Full name <span aria-hidden="true">*</span></label>
-                                    <input type="text"
-                                           id="cf-name"
-                                           name="name"
-                                           class="form__input"
-                                           value="<?= e($old_val('name')) ?>"
-                                           autocomplete="name"
-                                           required
-                                           minlength="2"
-                                           maxlength="80"
-                                           <?= $err_msg('name') !== '' ? 'aria-invalid="true" aria-describedby="cf-name-err"' : '' ?>>
-                                    <?php if ($err_msg('name')): ?>
-                                        <span class="form__error" id="cf-name-err"><?= e($err_msg('name')) ?></span>
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="form__group">
-                                    <label class="form__label" for="cf-email">Email <span aria-hidden="true">*</span></label>
-                                    <input type="email"
-                                           id="cf-email"
-                                           name="email"
-                                           class="form__input"
-                                           value="<?= e($old_val('email')) ?>"
-                                           autocomplete="email"
-                                           required
-                                           <?= $err_msg('email') !== '' ? 'aria-invalid="true" aria-describedby="cf-email-err"' : '' ?>>
-                                    <?php if ($err_msg('email')): ?>
-                                        <span class="form__error" id="cf-email-err"><?= e($err_msg('email')) ?></span>
-                                    <?php endif; ?>
-                                </div>
-
-                            </div>
-
-                            <div class="form__row form__row--2">
-
-                                <div class="form__group">
-                                    <label class="form__label" for="cf-phone">Phone <span aria-hidden="true">*</span></label>
-                                    <input type="tel"
-                                           id="cf-phone"
-                                           name="phone"
-                                           class="form__input form__tel"
-                                           value="<?= e($old_val('phone')) ?>"
-                                           autocomplete="tel"
-                                           required
-                                           <?= $err_msg('phone') !== '' ? 'aria-invalid="true" aria-describedby="cf-phone-err"' : '' ?>>
-                                    <input type="hidden" name="full_phone" value="<?= e($old_val('full_phone')) ?>">
-                                    <?php if ($err_msg('phone')): ?>
-                                        <span class="form__error" id="cf-phone-err"><?= e($err_msg('phone')) ?></span>
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="form__group">
-                                    <label class="form__label" for="cf-service">Treatment of interest <span aria-hidden="true">*</span></label>
-                                    <?php
-                                    $services = [
-                                        ''                  => 'Please choose…',
-                                        'gastric-sleeve'    => 'Gastric Sleeve',
-                                        'gastric-bypass'    => 'Gastric Bypass',
-                                        'metabolic-surgery' => 'Metabolic Surgery',
-                                        'stomach-balloon'   => 'Stomach Balloon',
-                                        'not-sure'          => 'Not sure yet',
-                                        'other'             => 'Other / General enquiry',
-                                    ];
-                                    $selected_service = $old_val('service');
-                                    ?>
-                                    <select id="cf-service"
-                                            name="service"
-                                            class="form__input form__select"
-                                            required
-                                            <?= $err_msg('service') !== '' ? 'aria-invalid="true" aria-describedby="cf-service-err"' : '' ?>>
-                                        <?php foreach ($services as $val => $label): ?>
-                                            <option value="<?= e($val) ?>" <?= $selected_service === $val ? 'selected' : '' ?>><?= e($label) ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <?php if ($err_msg('service')): ?>
-                                        <span class="form__error" id="cf-service-err"><?= e($err_msg('service')) ?></span>
-                                    <?php endif; ?>
-                                </div>
-
-                            </div>
-
-                            <div class="form__group">
-                                <label class="form__label" for="cf-gender">Gender <span class="form__label-optional">(optional)</span></label>
-                                <?php
-                                // Keys are cast to int by PHP, so reference them as strings below.
-                                $genders = [
-                                    '0' => 'Prefer not to say',
-                                    '1' => 'Male',
-                                    '2' => 'Female',
-                                ];
-                                $selected_gender = (string) $old_val('gender');
-                                if ($selected_gender === '') { $selected_gender = '0'; }
-                                ?>
-                                <select id="cf-gender"
-                                        name="gender"
-                                        class="form__input form__select">
-                                    <?php foreach ($genders as $val => $label): $val = (string) $val; ?>
-                                        <option value="<?= e($val) ?>" <?= $selected_gender === $val ? 'selected' : '' ?>><?= e($label) ?></option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-
-                            <div class="form__group">
-                                <label class="form__label" for="cf-message">Your message <span class="form__label-optional">(optional)</span></label>
-                                <textarea id="cf-message"
-                                          name="message"
-                                          class="form__input form__textarea"
-                                          rows="5"
-                                          maxlength="2000"
-                                          placeholder="Tell us about your health goals, current BMI or any questions you have…"
-                                          <?= $err_msg('message') !== '' ? 'aria-invalid="true" aria-describedby="cf-message-err"' : '' ?>><?= e($old_val('message')) ?></textarea>
-                                <?php if ($err_msg('message')): ?>
-                                    <span class="form__error" id="cf-message-err"><?= e($err_msg('message')) ?></span>
-                                <?php endif; ?>
-                            </div>
-
-                            <div class="form__group form__group--checkbox">
-                                <input type="checkbox"
-                                       id="cf-consent"
-                                       name="consent"
-                                       value="1"
-                                       required
-                                       <?= !empty($old['consent']) ? 'checked' : '' ?>
-                                       <?= $err_msg('consent') !== '' ? 'aria-invalid="true" aria-describedby="cf-consent-err"' : '' ?>>
-                                <label for="cf-consent">
-                                    I agree to be contacted by <?= e(SITE_NAME) ?> about my enquiry and have read the
-                                    <a href="/privacy-policy">privacy policy</a>.
-                                </label>
-                                <?php if ($err_msg('consent')): ?>
-                                    <span class="form__error" id="cf-consent-err"><?= e($err_msg('consent')) ?></span>
-                                <?php endif; ?>
-                            </div>
-
-                            <button type="submit" class="btn btn--primary btn--lg btn--block">
-                                Send My Enquiry
-                            </button>
-
-                            <p class="contact-form__footnote">
-                                We respect your privacy. Your details are used only to respond to your enquiry — never shared, never sold.
-                            </p>
-
-                        </form>
+                        <?php
+                        // Reusable enquiry form (REV-01). Defaults reproduce this
+                        // page's original form exactly; the partial consumes the
+                        // PRG flash and renders the status banner + fields.
+                        $lead_form_back      = '/contact';
+                        $lead_form_preselect = '';
+                        $lead_form_heading   = 'Request your free consultation';
+                        $lead_form_intro     = 'Fill in the form and a UK patient coordinator will get back to you with personalised advice and pricing.';
+                        require __DIR__ . '/../includes/lead-form.php';
+                        ?>
                     </div>
 
                 </div><!-- /.contact-grid -->
