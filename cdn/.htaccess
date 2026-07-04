@@ -1,0 +1,73 @@
+# Bariatric Istanbul UK — cdn/.htaccess
+# Subdomain doc root: cdn.bariatricistanbul.co.uk → public_html/cdn/
+# Sadece statik asset servisi. PHP yok, listeleme yok.
+
+Options -Indexes
+Options -MultiViews
+
+# PHP yürütmesini kapat (defense-in-depth: cdn yalnızca statik dosya servisi)
+<FilesMatch "\.(php|phtml|php5|php7|phps)$">
+    Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .php5 .php7
+RemoveType .php .phtml .php5 .php7
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS zorunlu
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# CORS: assets'i ana domain ve www subdomain'inden çağırabilelim
+# (fontlar, modüler JS ve fetch için gerekebilir)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|mjs|woff|woff2|ttf|otf|eot|svg|json|webp|png|jpe?g|gif|ico)$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, OPTIONS"
+        Header set Timing-Allow-Origin "*"
+    </FilesMatch>
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Uzun ömürlü cache — CDN amacı bu
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault                                "access plus 1 year"
+    ExpiresByType text/css                        "access plus 1 year"
+    ExpiresByType application/javascript          "access plus 1 year"
+    ExpiresByType application/json                "access plus 1 week"
+
+    ExpiresByType image/webp                      "access plus 1 year"
+    ExpiresByType image/png                       "access plus 1 year"
+    ExpiresByType image/jpeg                      "access plus 1 year"
+    ExpiresByType image/svg+xml                   "access plus 1 year"
+    ExpiresByType image/x-icon                    "access plus 1 year"
+
+    ExpiresByType font/woff2                      "access plus 1 year"
+    ExpiresByType font/woff                       "access plus 1 year"
+    ExpiresByType application/font-woff2          "access plus 1 year"
+    ExpiresByType application/font-woff           "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|mjs|woff|woff2|ttf|otf|eot|webp|png|jpe?g|gif|svg|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# Gzip / Brotli
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/css application/javascript text/javascript application/json image/svg+xml text/plain
+</IfModule>
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/css application/javascript text/javascript application/json image/svg+xml text/plain
+</IfModule>
+
+# .ht* dosyalarına erişimi engelle
+<FilesMatch "^\.ht">
+    Require all denied
+</FilesMatch>

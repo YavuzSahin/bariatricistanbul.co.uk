@@ -1,0 +1,2 @@
+# cache/ — internal use only. Deny all direct HTTP access.
+Require all denied

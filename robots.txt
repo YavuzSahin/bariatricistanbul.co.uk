@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Form endpoint — not useful to crawlers
+Disallow: /submit-form
+
+# Private, link-less doctor profiles — keep out of search
+Disallow: /team/
+
+# Server-side includes — already blocked at .htaccess level, but be explicit
+Disallow: /includes/
+Disallow: /cache/
+Disallow: /logs/
+
+Sitemap: https://www.bariatricistanbul.co.uk/sitemap.xml

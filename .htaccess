@@ -1,0 +1,101 @@
+# Bariatric Istanbul UK — .htaccess
+# cPanel / Apache mod_rewrite
+
+Options -Indexes
+Options -MultiViews
+
+# Themed 404 page
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # HTTPS zorunlu — yerel geliştirme adreslerini hariç tut
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP_HOST} !^localhost [NC]
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+    RewriteCond %{HTTP_HOST} !^.*\.local$ [NC]
+    RewriteCond %{HTTP_HOST} !^.*\.test$ [NC]
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # www zorunlu — yalnızca apex domain için
+    # (cdn.bariatricistanbul.co.uk gibi subdomain'leri ETKİLEMEZ)
+    RewriteCond %{HTTP_HOST} ^bariatricistanbul\.co\.uk$ [NC]
+    RewriteRule ^(.*)$ https://www.bariatricistanbul.co.uk/$1 [L,R=301]
+
+
+    # Lead log'larını (PII / UK GDPR) doğrudan HTTP erişimine kapat.
+    # MUTLAKA passthrough'dan önce: aksi halde gerçek dosya -f olduğu için
+    # doğrudan servis edilir. [F] = 403 Forbidden.
+    RewriteRule ^logs(/|$) - [F,L]
+
+    # Form gönderimi — ÖNCE çalışmalı, dosya/klasör kontrolünden bağımsız.
+    # (Aksi halde aşağıdaki "passthrough" satırı yakalar.)
+    RewriteRule ^submit-form/?$ includes/form-handler.php [L]
+
+    # Blog: /blog → /pages/blog/index.php
+    RewriteRule ^blog/?$ pages/blog/index.php [L]
+
+    # Blog yazısı: /blog/gastric-sleeve-recovery → /pages/blog/post.php?slug=...
+    RewriteRule ^blog/([a-z0-9-]+)/?$ pages/blog/post.php?slug=$1 [L,QSA]
+
+    # Doktor profili (gizli/linksiz): /team/mehmet-y → /pages/doctor.php?slug=...
+    # Hiçbir yerden link verilmez; noindex + robots Disallow ile gizli kalır.
+    RewriteRule ^team/([a-z0-9-]+)/?$ pages/doctor.php?slug=$1 [L,QSA]
+
+    # Mevcut dosya veya klasöre rastlarsak rewriting'i durdur (passthrough).
+    # NOT: önceki versiyon !-d (NOT directory) kullanıyordu — bu yüzden
+    # /submit-form gibi var olmayan yollar "directory değil" diye buraya
+    # düşüp form-handler'a ulaşamıyordu.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Temiz URL: /gastric-sleeve → /pages/gastric-sleeve.php
+    RewriteRule ^([a-z0-9-]+)/?$ pages/$1.php [L]
+</IfModule>
+
+# Güvenlik başlıkları
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # HSTS — force HTTPS for 1 year (apex + subdomains). Add 'preload' only after
+    # submitting to hstspreload.org and confirming all subdomains are HTTPS.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # HTML dinamik — CSRF token ve form state'i taze tut.
+    <FilesMatch "\.(php|html)$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Sadece include amaçlı PHP dosyalarına doğrudan HTTP erişimini engelle.
+# form-handler.php hariç — /submit-form üzerinden POST kabul eder ve
+# kendi içinde CSRF + POST kontrolünü yapar.
+<FilesMatch "^(config|functions|header|footer)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Performans: Cache
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    # text/html intentionally omitted — handled by Cache-Control above
+    # to keep CSRF tokens and form state fresh.
+</IfModule>
+
+# Gzip sıkıştırma
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain
+</IfModule>

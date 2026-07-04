@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PublishConfigData" autoUpload="Always" serverName="bariatricistanbul.co.uk" remoteFilesAllowedToDisappearOnAutoupload="false">
+    <serverData>
+      <paths name="bariatricistanbul.co.uk">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/public_html" local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/public_html/cdn" local="$PROJECT_DIR$/cdn" />
+          </mappings>
+        </serverdata>
+      </paths>
+    </serverData>
+    <option name="myAutoUpload" value="ALWAYS" />
+  </component>
+</project>
