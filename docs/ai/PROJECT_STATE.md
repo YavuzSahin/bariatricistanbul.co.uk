@@ -4,7 +4,15 @@ Sprint 1
 
 Current Task
 
-REV-03 (DONE — stabilised, see REV-04)
+Final hardening pass (DONE — deployed to production, handed to Junie)
+
+Repository Status
+
+READY (see docs/reviews/FINAL_HANDOVER.md)
+
+Production
+
+Deployed 2026-07-05 — live site verified (HTTP 200, new form + £1,950 pricing)
 
 Developer
 

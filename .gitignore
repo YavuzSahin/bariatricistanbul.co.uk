@@ -42,3 +42,7 @@ cache/*.json
 *.tmp
 *.bak
 Thumbs.db
+
+# Local-only FTPS deploy helper (credentials passed via env, never committed;
+# kept out of the web root's tracked set so it is never served or shipped).
+deploy.sh

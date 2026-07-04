@@ -149,3 +149,28 @@ Stabilisation note (2026-07-05)
   the partial is the single flash consumer. Empty heading/intro/aria on the
   homepage form now collapse cleanly. Full detail in `docs/reviews/REV-04.md`.
 - All modified PHP lints clean; all six form pages + contact render correctly.
+
+---
+
+## Final Hardening Pass — 2026-07-05
+
+Status:
+DONE
+
+Type:
+Production hardening + handover (NOT a feature task)
+
+Scope:
+
+- Swept REV-01/02/03 for regressions; found + fixed the homepage flash bug only.
+- Verified: no dead code, no unused vars, no duplicate form implementations,
+  reusable lead-form partial used by all 7 pages, no duplicate HTML ids, no
+  broken in-page anchors, valid SEO metadata, CSRF/honeypot/consent intact,
+  CRM-derived pricing (£1,950) consistent, no debug/placeholder code.
+- Deployed the 9 changed app files to production over FTPS; verified live
+  (HTTP 200, `#contact-form` + pricing present).
+- Handover report: `docs/reviews/FINAL_HANDOVER.md` — recommendation **READY**.
+
+Recommended next task for Junie:
+REV-06 (rotate & externalise committed secrets, P0 security) — or REV-04 if the
+founder prioritises revenue momentum. Do NOT start until this work is merged.

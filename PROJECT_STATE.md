@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-05
 **Sprint:** 1 — Revenue Recovery
-**Status:** Stable — REV-01 → REV-03 complete and regression-swept; awaiting founder approval + merge
+**Status:** Stable & DEPLOYED — REV-01 → REV-03 hardened and live in production (2026-07-05); handed to Junie. See `docs/reviews/FINAL_HANDOVER.md` (READY).
 
 ## Accomplishments
 - **REV-01 (COMPLETED):** Integrated the reusable lead-form component across all core marketing pages.
