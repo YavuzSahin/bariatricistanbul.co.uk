@@ -8,11 +8,14 @@ declare(strict_types=1);
  * Endpoint: https://crm.bariatricistanbul.com/ai_assistant/get_package?currency=GBP
  *
  * Cached locally (1 hour) to keep page loads fast and survive CRM downtime.
- * On network failure we fall back to the last cached copy regardless of age.
+ * On network failure we fall back to the last cached copy, but only if it's
+ * under PACKAGE_CACHE_MAX_STALE old — past that we'd rather show "pricing
+ * unavailable" than silently serve day-old-plus prices as current.
  */
 
 const PACKAGE_API_URL   = 'https://crm.bariatricistanbul.com/ai_assistant/get_package?currency=GBP';
 const PACKAGE_CACHE_TTL = 3600;                                                          // 1 hour
+const PACKAGE_CACHE_MAX_STALE = 86400;                                                   // 24 hours
 const PACKAGE_CACHE_FILE = __DIR__ . '/../cache/packages-gbp.json';
 
 /**
@@ -83,11 +86,18 @@ function package_fetch(): ?array {
         }
     }
 
-    // 3. Fall back to stale cache (better stale prices than no page)
+    // 3. Fall back to stale cache — but only up to PACKAGE_CACHE_MAX_STALE old.
     if (is_file($cache)) {
-        $raw = @file_get_contents($cache);
-        $data = $raw !== false ? json_decode($raw, true) : null;
-        if (is_array($data) && !empty($data['data'])) return $data;
+        $age = time() - (int)filemtime($cache);
+        if ($age < PACKAGE_CACHE_MAX_STALE) {
+            $raw = @file_get_contents($cache);
+            $data = $raw !== false ? json_decode($raw, true) : null;
+            if (is_array($data) && !empty($data['data'])) return $data;
+        } else {
+            // Too old to trust — clear it so the next request retries the
+            // CRM cleanly instead of serving indefinitely stale prices.
+            @unlink($cache);
+        }
     }
 
     return null;
